@@ -1,8 +1,11 @@
 Example command for applying Arizona Quickstart PR patches to a Quickstart site armed with only the az-digital/az_quickstart PR number and a Pantheon site machine name.
 
+Replace `<pantheonsitemachinename>` with your site machine name.
+Replace `<pantheonsiteenvironment>` with your site's environment name.
+
 1. Clone the site and navigate to the new site’s directory
 
-`$(terminus connection:info cws-dana.dev --field=git_command) && cd cws-dana`
+`$(terminus connection:info <pantheonsitemachinename>.<pantheonsiteenvironment> --field=git_command) && cd cws-dana`
 
 2. Add your PR as a patch instead of changing the entire codebase using the PR #
 
@@ -14,7 +17,8 @@ Example command for applying Arizona Quickstart PR patches to a Quickstart site 
 
 4. Test locally by initializing a copy of this site with lando
 
-`lando init --name cws-dana --source cwd --recipe pantheon`
+`lando init --name <pantheonsitemachinename> --source cwd --recipe pantheon`
 
 5. Pull the files and database from your site in pantheon down into your new lando site.
-lando start && lando pull -c none -d live -f live
+
+`lando start && lando pull -c none -d live -f live`

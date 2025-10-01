@@ -1,5 +1,7 @@
 Example command for applying Arizona Quickstart PR patches to a Quickstart site armed with only the az-digital/az_quickstart PR number and a Pantheon site machine name.
 
+**Note**: This workflow may have issues when the patch you are attempting to apply has updates to composer.json, like new patches for example.
+
 * Replace `<pantheonsitemachinename>` with your site machine name.
 * Replace `<pantheonsiteenvironment>` with your site's environment name. (This should always be `dev`)
 * Replace `<quickstartprnumber>` with the PR number.

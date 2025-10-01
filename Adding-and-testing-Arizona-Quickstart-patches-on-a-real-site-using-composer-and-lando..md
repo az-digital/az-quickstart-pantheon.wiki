@@ -1,0 +1,20 @@
+Example command for applying Arizona Quickstart PR patches to a Quickstart site armed with only the az-digital/az_quickstart PR number and a Pantheon site machine name.
+
+1. Clone the site and navigate to the new site’s directory
+
+`$(terminus connection:info cws-dana.dev --field=git_command) && cd cws-dana`
+
+2. Add your PR as a patch instead of changing the entire codebase using the PR #
+
+`composer config extra.patches.az-digital/az_quickstart --json '{"Quickstart issue #4816": "https://patch-diff.githubusercontent.com/raw/az-digital/az_quickstart/pull/4816.diff"}'`
+
+3 Use composer update to apply the patch (removes all patched projects including the quickstart codebase)
+
+`composer update -W`
+
+4. Test locally by initializing a copy of this site with lando
+
+`lando init --name cws-dana --source cwd --recipe pantheon`
+
+5. Pull the files and database from your site in pantheon down into your new lando site.
+lando start && lando pull -c none -d live -f live
